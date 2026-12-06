@@ -1,13 +1,20 @@
-# Chess AI — self-play with neural networks and MCTS
+# Chess AI
 
-A minimal, **experimental** AlphaZero-style chess trainer in Python. A **single shared
-policy/value neural network** plays both White and Black. It learns from self-play and
-optional human games,
-without handcrafted material evaluation or supervised engine data. **Gumbel AlphaZero
-MCTS** searches future positions using the network's policy priors and value estimates.
+An experimental chess engine and training framework in Python, based on AlphaZero. The same policy/value neural network plays both sides and learns from self-play. Gumbel Monte Carlo Tree Search uses the network to select moves. Training can also include human games and games against weakened Stockfish.
 
-This is a learning baseline, **not** a strong or production-grade chess engine. Starting
-from random network weights can require substantial compute to learn meaningful chess.
+The goal is to experiment with reinforcement learning, search and evaluation rather than build a competitive chess engine.
+
+## Features
+
+- Residual CNN in PyTorch with policy and value heads.
+- Gumbel MCTS, batched self-play, replay buffer and resumable training.
+- Evaluation against random play and earlier checkpoints.
+- A graphical board and terminal interface for playing against the model.
+- PGN export for reviewing games.
+
+## Initial results
+
+In the documented 10-iteration training pilot, the model won 8 of 12 games against a random player, drew 3 and lost 1. It also scored 6 wins, 5 draws and 1 loss against its starting weights. These are small-sample results, not an Elo estimate. See [PILOT_REPORT.md](PILOT_REPORT.md) for the configuration and full results.
 
 ## Setup (Windows PowerShell)
 
